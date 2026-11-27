@@ -159,6 +159,19 @@
   .prog { position:absolute; left:0; bottom:-1px; height:2px; width:var(--p,0%); background:var(--red); }
   @keyframes spin { from { transform:translate(36%,-50%) rotate(0deg); } to { transform:translate(36%,-50%) rotate(360deg); } }
   .record.spinning { animation:spin 1.8s linear infinite; }
+  /* ---------- photos ---------- */
+  .snap { position:relative; margin-top:24px; width:140px; transform:rotate(-2.5deg); }
+  .side:nth-of-type(2n) .snap { transform:rotate(2deg); }
+  .snap span { display:block; aspect-ratio:1; overflow:hidden; border:2px solid var(--ink); background:#e6dbc4; }
+  .snap img { width:100%; height:100%; object-fit:cover; object-position:50% 15%; mix-blend-mode:multiply; display:block; }
+  .snap::before { content:""; position:absolute; z-index:1; top:-9px; left:50%; width:58px; height:18px; transform:translateX(-50%) rotate(3deg); background:rgba(243,236,214,.75); box-shadow:0 1px 2px rgba(0,0,0,.12); }
+  .snap figcaption { margin-top:8px; font-size:10px; color:var(--soft); text-transform:uppercase; }
+  .plates { display:grid; grid-template-columns:1.25fr 1fr; gap:24px; max-width:640px; margin:28px 0 8px; align-items:end; }
+  .plates img { width:100%; display:block; }
+  .plates figure:first-child img { border:2px solid var(--ink); filter:sepia(.12); }
+  .plates .cut img { filter:drop-shadow(0 10px 12px rgba(60,40,20,.35)); }
+  .plates figcaption { margin-top:8px; font-size:11px; color:var(--soft); }
+  @media (max-width:860px) { .snap { width:112px; margin-top:16px; } .plates { gap:14px; } }
 </style>
 </head>
 <body>
@@ -202,7 +215,7 @@
     <div class="head mono"><span>Tom De Ridder</span><span>TDR-LP 001</span></div>
 
     <section class="side" id="side-a">
-      <div class="pos">A<small class="mono">1996&ndash;2008</small></div>
+      <div class="pos">A<small class="mono">1996&ndash;2008</small><figure class="snap"><span><img src="assets/portrait-young.svg" alt="Tom De Ridder in the TDR years"></span><figcaption class="mono">TDR, early 2000s</figcaption></figure></div>
       <div>
         <h2>Records</h2>
         <p>It started with Tom Renckens as Out Of Ken. With Bart Grinaert as Space-Barber, <em>Golden Shower</em> became an underground favourite. Then came TDR: <em>Squelch</em> and <em>Splodge</em> travelled from Ibiza to Sydney, on mixes for Ministry of Sound, Renaissance, Cream and ID&amp;T. In 2006 came <em>Never Ever</em> with singer Anita Kelsey, under the alias Tom Tom Le Chevalier. Along the way came remixes for Natural Born Grooves, 4 Strings, Filterheadz, Ian Van Dahl, Pop Shuvit, Laura and Jessy, and a few tracks that never left the studio until now.</p>
@@ -241,7 +254,7 @@
     </section>
 
     <section class="side" id="side-b">
-      <div class="pos">B1<small class="mono">Stylelabs &middot; Sitecore</small></div>
+      <div class="pos">B1<small class="mono">Stylelabs &middot; Sitecore</small><figure class="snap"><span><img src="assets/portrait-suit.svg" alt="Tom De Ridder at Stylelabs"></span><figcaption class="mono">Stylelabs years</figcaption></figure></div>
       <div>
         <img class="logo stylelabs" src="assets/stylelabs-logo.svg" alt="Stylelabs">
         <h2>Software</h2>
@@ -259,12 +272,16 @@
     </section>
 
     <section class="side">
-      <div class="pos">B2<small class="mono">Now</small></div>
+      <div class="pos">B2<small class="mono">Now</small><figure class="snap"><span><img src="assets/portrait-now.svg" alt="Tom De Ridder today"></span><figcaption class="mono">Today</figcaption></figure></div>
       <div>
         <img class="logo rodec" src="assets/rodec-logo.svg" alt="Rodec">
         <h2>Instruments</h2>
         <p>Rodec started as a radio shop in Antwerp in 1954. Slide faders came in 1970, an EQ on every channel in 1986, and in the nineties the MX180 stood in club booths everywhere. I played through those mixers myself. Production stopped in 2014, but the mixers never did.</p>
         <p>In 2022 I brought Rodec back, as owner and product manager. We build performance tools for shaping sound, made to be played as instruments, just as the Rodec mixer was always the artist's mixer.</p>
+        <div class="plates">
+          <figure><img src="assets/mx-modular.webp" alt="Rodec MX Modular, top view" loading="lazy"><figcaption class="mono">Fig. 1 &middot; MX Modular</figcaption></figure>
+          <figure class="cut"><img src="assets/rodec-one.webp" alt="Rodec ONE with modules" loading="lazy"><figcaption class="mono">Fig. 2 &middot; Rodec ONE</figcaption></figure>
+        </div>
         <blockquote>Never compromise on quality, always strive for the ultimate sound experience.</blockquote>
         <table class="facts">
           <tr><td class="mono">Since</td><td>1954, Antwerp</td></tr>
