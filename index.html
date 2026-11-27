@@ -172,6 +172,10 @@
   .plates .cut img { filter:drop-shadow(0 10px 12px rgba(60,40,20,.35)); }
   .plates figcaption { margin-top:8px; font-size:11px; color:var(--soft); }
   @media (max-width:860px) { .snap { width:112px; margin-top:16px; } .plates { gap:14px; } }
+  .labels { display:flex; gap:10px; align-items:flex-start; }
+  .advisory { display:flex; flex-direction:column; align-items:center; background:var(--ink); color:var(--paper); padding:3px 7px 4px; line-height:1.05; font-family:"Archivo",sans-serif; font-stretch:75%; text-transform:uppercase; letter-spacing:.02em; font-size:11px; }
+  .advisory b { font-size:13px; font-weight:900; }
+  .advisory small { display:block; margin-top:2px; padding-top:2px; border-top:1px solid var(--paper); font-family:"IBM Plex Mono",monospace; font-size:7.5px; letter-spacing:.08em; }
 </style>
 </head>
 <body>
@@ -196,7 +200,7 @@
       <img class="portrait" src="assets/tdr-portrait-v1.svg" alt="Tom De Ridder, screenprint">
       <div class="top mono">
         <span>TDR-LP 001<br>Belgium</span>
-        <span class="stereo">Stereo</span>
+        <span class="labels"><span class="advisory"><b>Self-praise</b>advisory<small>Explicit bragging</small></span><span class="stereo">Stereo</span></span>
       </div>
       <div class="hype"><div><small>Includes</small><em>Golden Shower</em>, Squelch &amp; Splodge</div></div>
       <h1><span>Records.</span><span>Software.</span><span>Instruments.</span></h1>
@@ -219,7 +223,7 @@
       <div>
         <h2>Records</h2>
         <p>It started with Tom Renckens as Out Of Ken. With Bart Grinaert as Space-Barber, <em>Golden Shower</em> became an underground favourite. Then came TDR: <em>Squelch</em> and <em>Splodge</em> travelled from Ibiza to Sydney, on mixes for Ministry of Sound, Renaissance, Cream and ID&amp;T. In 2006 came <em>Never Ever</em> with singer Anita Kelsey, under the alias Tom Tom Le Chevalier. Along the way came remixes for Natural Born Grooves, 4 Strings, Filterheadz, Ian Van Dahl, Pop Shuvit, Laura and Jessy, and a few tracks that never left the studio until now.</p>
-        <p class="hint mono">Press play for a 30-second excerpt</p>
+        <p class="hint mono">Self-praise is no recommendation. Press play and let the records speak for themselves.</p>
         <table class="tracks">
           <tr data-src="audio/out-of-ken.mp3" data-title="Maculation"><td class="pl"><button class="play" type="button" aria-label="Play Maculation"></button></td><td class="no">A1</td><td class="yr">1996</td><td class="ttl"><b>Maculation</b> <span>Out Of Ken</span><small class="mono">From the Out Of Ken EP &middot; with Tom Renckens</small><i class="prog"></i></td><td class="cat">TFC 960104</td></tr>
           <tr data-src="audio/golden-shower.mp3" data-title="Golden Shower"><td class="pl"><button class="play" type="button" aria-label="Play Golden Shower"></button></td><td class="no">A2</td><td class="yr">1999</td><td class="ttl"><b>Golden Shower</b> <span>Space-Barber</span><i class="prog"></i></td><td class="cat">Lunchbox</td></tr>
@@ -294,7 +298,7 @@
     </section>
 
     <div class="credits">
-      <p>&#8471; &amp; &copy; 1996&ndash;2026 Tom De Ridder. Made in Belgium. All rights of the producer and of the owner of the work reproduced reserved. Unauthorised copying, hiring, lending, public performance and broadcasting of this record prohibited.</p>
+      <p>&#8471; &amp; &copy; 1996&ndash;2026 Tom De Ridder. Made in Belgium. All rights of the producer and of the owner of the work reproduced reserved. Unauthorised copying, hiring, lending, public performance and broadcasting of this record prohibited. Liner notes written by the artist, so self-praise is no recommendation. Please judge by ear.</p>
       <div class="barcode" aria-hidden="true"><i></i><span>5 410000 196001</span></div>
     </div>
   </main>
