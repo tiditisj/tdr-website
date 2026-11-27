@@ -136,6 +136,22 @@
   .front h1 { -webkit-text-stroke:7px #e6dbc4; paint-order:stroke fill; }
   .front .hype { right:auto; left:7%; top:22%; }
   @media (max-width:860px) { .portrait { height:46%; top:9%; right:2%; } .front .hype { left:5%; top:16%; } }
+  /* ---------- player ---------- */
+  .hint { color:var(--soft); margin-top:22px; }
+  table.tracks { margin-top:10px; }
+  td.pl { width:44px; }
+  .play { width:30px; height:30px; border-radius:50%; border:1.5px solid var(--ink); background:transparent; cursor:pointer; position:relative; vertical-align:middle; transition:background .2s, border-color .2s; }
+  .play::before { content:""; position:absolute; left:11px; top:8px; border-style:solid; border-width:6.5px 0 6.5px 10px; border-color:transparent transparent transparent var(--ink); }
+  .play:hover { background:rgba(23,21,18,.08); }
+  .play:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+  tr.playing .play { background:var(--red); border-color:var(--red); }
+  tr.playing .play::before { left:10px; top:9px; width:3px; height:10px; border:0; background:var(--paper); box-shadow:6px 0 0 var(--paper); }
+  tr.playing td.ttl b { color:var(--red); }
+  td.ttl { position:relative; }
+  td.ttl small { display:block; font-size:10.5px; color:var(--soft); margin-top:2px; text-transform:none; letter-spacing:.02em; }
+  .prog { position:absolute; left:0; bottom:-1px; height:2px; width:var(--p,0%); background:var(--red); }
+  @keyframes spin { from { transform:translate(36%,-50%) rotate(0deg); } to { transform:translate(36%,-50%) rotate(360deg); } }
+  .record.spinning { animation:spin 1.8s linear infinite; }
 </style>
 </head>
 <body>
@@ -183,13 +199,15 @@
       <div>
         <h2>Records</h2>
         <p>It started with Tom Renckens as Out Of Ken. With Bart Grinaert as Space-Barber, <em>Golden Shower</em> became an underground favourite. Then came TDR: <em>Squelch</em> and <em>Splodge</em> travelled from Ibiza to Sydney, on mixes for Ministry of Sound, Renaissance, Cream and ID&amp;T.</p>
-        <table>
-          <tr><td class="no">A1</td><td class="yr">1996</td><td class="ttl"><b>Out Of Ken EP</b> <span>Out Of Ken</span></td><td class="cat">21st Century</td></tr>
-          <tr><td class="no">A2</td><td class="yr">1999</td><td class="ttl"><b>Golden Shower</b> <span>Space-Barber</span></td><td class="cat">Lunchbox</td></tr>
-          <tr><td class="no">A3</td><td class="yr">2000</td><td class="ttl"><b>Squelch</b> <span>TDR</span></td><td class="cat">INFRA003</td></tr>
-          <tr><td class="no">A4</td><td class="yr">2002</td><td class="ttl"><b>Splodge</b> <span>TDR</span></td><td class="cat">INFRA023</td></tr>
-          <tr><td class="no">A5</td><td class="yr">2004</td><td class="ttl"><b>Coming Down</b> <span>TDR</span></td><td class="cat">PIASX041T</td></tr>
-          <tr><td class="no">A6</td><td class="yr">2005</td><td class="ttl"><b>Smoked Out / Thorax</b> <span>TDR</span></td><td class="cat">DIFX 0044 T</td></tr>
+        <p class="hint mono">Press play for a 30-second excerpt</p>
+        <table class="tracks">
+          <tr data-src="audio/out-of-ken.mp3" data-title="Out Of Ken EP"><td class="pl"><button class="play" type="button" aria-label="Play Out Of Ken EP"></button></td><td class="no">A1</td><td class="yr">1996</td><td class="ttl"><b>Out Of Ken EP</b> <span>Out Of Ken</span><small class="mono">Excerpt: Whipped</small><i class="prog"></i></td><td class="cat">21st Century</td></tr>
+          <tr data-src="audio/golden-shower.mp3" data-title="Golden Shower"><td class="pl"><button class="play" type="button" aria-label="Play Golden Shower"></button></td><td class="no">A2</td><td class="yr">1999</td><td class="ttl"><b>Golden Shower</b> <span>Space-Barber</span><i class="prog"></i></td><td class="cat">Lunchbox</td></tr>
+          <tr data-src="audio/squelch.mp3" data-title="Squelch"><td class="pl"><button class="play" type="button" aria-label="Play Squelch"></button></td><td class="no">A3</td><td class="yr">2000</td><td class="ttl"><b>Squelch</b> <span>TDR</span><small class="mono">Fellatio Profunda Mix</small><i class="prog"></i></td><td class="cat">INFRA003</td></tr>
+          <tr data-src="audio/splodge.mp3" data-title="Splodge"><td class="pl"><button class="play" type="button" aria-label="Play Splodge"></button></td><td class="no">A4</td><td class="yr">2002</td><td class="ttl"><b>Splodge</b> <span>TDR</span><i class="prog"></i></td><td class="cat">INFRA023</td></tr>
+          <tr data-src="audio/coming-down.mp3" data-title="Coming Down"><td class="pl"><button class="play" type="button" aria-label="Play Coming Down"></button></td><td class="no">A5</td><td class="yr">2004</td><td class="ttl"><b>Coming Down</b> <span>TDR</span><small class="mono">Never Coming Down Mix &middot; vocals Tom Renckens</small><i class="prog"></i></td><td class="cat">PIASX041T</td></tr>
+          <tr data-src="audio/plique.mp3" data-title="Plique"><td class="pl"><button class="play" type="button" aria-label="Play Plique"></button></td><td class="no">A6</td><td class="yr">2004</td><td class="ttl"><b>Plique</b> <span>TDR</span><small class="mono">B-side of Coming Down</small><i class="prog"></i></td><td class="cat">PIASX041T</td></tr>
+          <tr data-src="audio/smoked-out.mp3" data-title="Smoked Out / Thorax"><td class="pl"><button class="play" type="button" aria-label="Play Smoked Out / Thorax"></button></td><td class="no">A7</td><td class="yr">2005</td><td class="ttl"><b>Smoked Out / Thorax</b> <span>TDR</span><i class="prog"></i></td><td class="cat">DIFX 0044 T</td></tr>
         </table>
         <a class="more mono" href="https://www.discogs.com/artist/28235-Tom-De-Ridder">Full discography on Discogs &rarr;</a>
       </div>
@@ -220,5 +238,27 @@
     </div>
   </main>
 </div>
+<script>
+(() => {
+  const audio = new Audio(); audio.preload = 'none';
+  const rec = document.querySelector('.record'), lbl = rec && rec.querySelector('.lbl span');
+  const lblDefault = lbl ? lbl.innerHTML : '';
+  let row = null;
+  const reset = () => { if (!row) return; row.classList.remove('playing'); row.style.removeProperty('--p'); row.querySelector('.prog').style.width = '0%';
+    row.querySelector('.play').setAttribute('aria-label', 'Play ' + row.dataset.title); row = null;
+    if (rec) rec.classList.remove('spinning'); if (lbl) lbl.innerHTML = lblDefault; };
+  document.querySelectorAll('table.tracks tr').forEach(tr => {
+    tr.querySelector('.play').addEventListener('click', () => {
+      if (row === tr) { audio.pause(); reset(); return; }
+      reset(); row = tr; audio.src = tr.dataset.src; audio.currentTime = 0;
+      audio.play().catch(reset);
+      tr.classList.add('playing'); tr.querySelector('.play').setAttribute('aria-label', 'Pause ' + tr.dataset.title);
+      if (rec) rec.classList.add('spinning'); if (lbl) lbl.textContent = tr.dataset.title;
+    });
+  });
+  audio.addEventListener('timeupdate', () => { if (row && audio.duration) row.querySelector('.prog').style.width = (audio.currentTime / audio.duration * 100) + '%'; });
+  audio.addEventListener('ended', reset);
+})();
+</script>
 </body>
 </html>
