@@ -130,6 +130,12 @@
     td.cat { display:none; }
     .tablenote nav { display:none; }
   }
+  .portrait { position:absolute; z-index:0; right:0; top:10.5%; height:70%; width:auto; mix-blend-mode:multiply; opacity:.95; pointer-events:none;
+    -webkit-mask-image:linear-gradient(to bottom, #000 78%, transparent 99%); mask-image:linear-gradient(to bottom, #000 78%, transparent 99%); }
+  .front h1, .front .bottom, .front .top { position:relative; z-index:2; }
+  .front h1 { -webkit-text-stroke:7px #e6dbc4; paint-order:stroke fill; }
+  .front .hype { right:auto; left:7%; top:22%; }
+  @media (max-width:860px) { .portrait { height:46%; top:9%; right:2%; } .front .hype { left:5%; top:16%; } }
 </style>
 </head>
 <body>
@@ -151,6 +157,7 @@
     <div class="record" aria-hidden="true"><div class="lbl"><span>TDR &middot; 33&#8531;</span></div></div>
     <header class="sleeve front">
       <div class="ringwear" aria-hidden="true"></div>
+      <img class="portrait" src="assets/tdr-portrait-v1.svg" alt="Tom De Ridder, screenprint">
       <div class="top mono">
         <span>TDR-LP 001<br>Belgium</span>
         <span class="stereo">Stereo</span>
